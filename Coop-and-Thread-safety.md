@@ -1,0 +1,3 @@
+When it comes to play with the `system.coop` features, things can easily go wrong. The system is supposed to hold very small interrupt-like tasks within an endless loop and do the real work within worker threads. So all threading related work (waiting on things and such) should be moved off the endless loop to ensure that the system keeps working. Ignoring this may render all your IO being blocked if...  
+
+So what's next? Right! Casting work items in a series will fetch an extra set of errors if things go too fast (imagine what happens if some of the code got implemented in C with the GIL unlocked). This will lead to your... to be continued.
