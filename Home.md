@@ -13,6 +13,8 @@ Top level modules:
      Not yet implemented in a meaningful manner - but works already.
   - **[coop](coop)**
      The Core. Concurrency ahead!
+  - **[service](service)**
+     Services. Pretty simple module that provides bases for various types (of concurrency).
   - **[timer](timer)**
      Timer. Trying to reduce overhead by using a service.
   - **[file](file)**
