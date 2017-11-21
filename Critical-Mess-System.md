@@ -19,9 +19,11 @@ Nah, meta. The cms does that partially in special ways. It will, for example, al
 ## Database things
 Some databases you may already know are using "indexes". We are not going to use it and neither need it. The database will provide us the row numbers of the things within, which will be our "unique index". It's a technical aspect, using this number, the system can just calculate the location of a given row within it's storage. This is in close relation to each other; It's not only giving us that index (which may not change - or else...) _and bricking our option to simply delete rows_, it also allows the system to use database logic, that does not even support deletion (or insertion). I know I made a real mess within the database modules, but this is going to allow funny things like de-multiplexing the rows.  
 The deletion problem comes up with three potential solutions:  
-- Add a column that marks deleted rows. We'll probably do this anyway.  
+- Add a column that marks deleted rows.   
 - Really delete the contents, even though we can't remove the row itself.  
 - Keep track of deleted rows to reuse them.  
+- Never delete anything. Just set permission requirements appropriately.
+If we reuse deleted rows, it would be pointless to add a column just to mark them as deleted. We'd rather check whether the row is in our "track of deleted rows". I'm mostly preferring the never-delete option as it has simplicity and offers to be a recycle bin. Users should still be able to override their data, accepting to have empty contents within their recycle bin.
 
 ## Database layout
 This is a critical aspect of this frame. Search actually even deals badly into which columns will be useful.  
