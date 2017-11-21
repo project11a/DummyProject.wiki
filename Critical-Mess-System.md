@@ -22,7 +22,8 @@ The deletion problem comes up with three potential solutions:
 - Add a column that marks deleted rows.   
 - Really delete the contents, even though we can't remove the row itself.  
 - Keep track of deleted rows to reuse them.  
-- Never delete anything. Just set permission requirements appropriately.
+- Never delete anything. Just set permission requirements appropriately.  
+
 If we reuse deleted rows, it would be pointless to add a column just to mark them as deleted. We'd rather check whether the row is in our "track of deleted rows". I'm mostly preferring the never-delete option as it has simplicity and offers to be a recycle bin. Users should still be able to override their data, accepting to have empty contents within their recycle bin.
 
 ## Database layout
