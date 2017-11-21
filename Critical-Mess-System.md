@@ -26,7 +26,14 @@ The deletion problem comes up with three potential solutions:
 ## Database layout
 This is a critical aspect of this frame. Search actually even deals badly into which columns will be useful.  
 We want an option to leave things (like commentary) everywhere, but we don't want to modify the related row (of the related content) each time to keep a ref to it. _The ref will most likely be the row number, more details above._ This is why we need that search. With it, we can "loosely" link things together by reversing this. Instead of adding the comment/thing to the related row, we add the related row to an extra database column of the comment/thing. This way, if we want to find everything, that relates to a given content, we are just going to search that extra column for our content's ref.  
-Sorry, we're not done yet. But that's good, everything looks great so far. There's just a small problem that's easily solved: If we sort for the ref only, many items may represent "the same place" within the search order. The system can detect the first item, no problem. It's just not good enough for us. Because of how the underlying level works, _with the ref/address having a fixed size in bytes_, we can have it being sub-sorted! 
+Sorry, we're not done yet. But that's good, everything looks great so far. There's just a small problem that's easily solved: If we sort for the ref only, many items may represent "the same place" within the search order. The system can detect the first item, no problem. It's just not good enough for us. Because of how the underlying level works, _with the ref/address having a fixed size in bytes_, we can have it being sub-sorted!  
+_Consider the number of possibilities when doing so. Giving aspects with less possibilities (like just yes and no) a lower "priority" in searching/sorting results most likely in a more effective query. However, you should still carefully manage the specific needs of your situation._
 
 ### Database sorting
-Sorting the database has it's own problem. We need to flatten it, so we can reassign the things in our sorter back to the things in our database. Having to check back with the abc module, to be continued.
+Sorting the database has it's own problem. We need to flatten it, so we can reassign the things in our sorter back to the things in our database (if we have multiple users in creators for example). We can do this by modifying the abc module to a minimal extent. As we (probably) won't get lots of data in there, this module should hold it just perfectly.
+So let's create a list of what's up:
+- **full text search**
+  - search among supported documents
+  - search through meta
+- **relational search**
+  - search through creators, refs
